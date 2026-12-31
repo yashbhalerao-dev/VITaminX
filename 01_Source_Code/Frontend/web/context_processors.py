@@ -2,6 +2,7 @@ from django.conf import settings
 
 from accounts.models import Role, profile_of
 
+from agents import speech
 from core import i18n
 
 
@@ -25,6 +26,8 @@ def site(request):
             "phone_verified": bool(p and p.phone_verified), "can_file": bool(p and p.can_file),
         },
         "SITE": {
+            "gemini_speech": speech.available(),
+            "sarvam": bool(cfg.get("SARVAM_API_KEY")),
             "name": cfg["PROJECT_NAME"], "github": cfg["GITHUB_URL"], "live": cfg["LIVE_URL"], "demo": cfg["DEMO_MODE"],
         },
     }

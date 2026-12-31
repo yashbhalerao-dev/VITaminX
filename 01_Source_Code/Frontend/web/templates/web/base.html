@@ -8,6 +8,7 @@
   <link rel="preload" href="{% static 'web/fonts/mukta-latin-600-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'web/fonts/yatra-one-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'web/app.css' %}">
+  <link rel="stylesheet" href="{% static 'web/voice.css' %}">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#6B1F8E">
   <link rel="apple-touch-icon" href="{% static 'web/icons/icon-180.png' %}">
@@ -69,6 +70,7 @@
     </div>
   </footer>
   <script type="module" src="{% static 'web/js/pwa.js' %}"></script>
+  {% include "web/voice.html" %}
   {% block scripts %}{% endblock %}
 </body>
 </html>

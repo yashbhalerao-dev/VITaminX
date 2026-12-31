@@ -1,12 +1,15 @@
 from django.urls import path
 
 from . import views as v
+from . import voice
 from . import views_admin_demo as admin_demo
 from . import views_core as core
 from . import views_ext as ext
 from . import views_v3 as v3
 
 urlpatterns = [
+    path("voice/help/", voice.Help.as_view()),
+    path("voice/speech/", voice.Speech.as_view()),
     path("health/", v.Health.as_view()),
     path("categories/", v.Categories.as_view()),
     path("departments/", v.Departments.as_view()),

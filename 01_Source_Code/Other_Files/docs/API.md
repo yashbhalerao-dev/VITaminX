@@ -145,3 +145,10 @@ Visitors cannot file: with `NIVARAN_ALLOW_ANONYMOUS` off (the default) these rou
 | `POST /api/admin-demo/e5/` | administrator | Admin Demo Check E5: disconnect & retry (1 saved case/reference, 409 on payload mismatch) + silent citizen reminder without closing. |
 | `POST /api/admin-demo/e6/` | administrator | Admin Demo Check E6: compare 3 reports of 1 leak (`L101–L103`) vs separate leaks months apart (`L041` + burst). |
 | `POST /api/admin-demo/e7/` | administrator | Admin Demo Check E7: simulated clock dispute → supervisor deadline missed → senior deadline missed → human intervention under one ID. |
+
+## Floating assistant
+
+- POST /api/voice/help/ with JSON text, language (en, hi, mr), optional topic and up to six alternating history strings. Returns answer, topic and source (ai or guide). Only public translations and category routes are retrieved. Uses the existing LLM_PROVIDER with GEMINI_API_KEY or OPENAI_API_KEY (Groq by default). No configured model or a provider failure selects the translated guide.
+- POST /api/voice/speech/ with language plus multipart audio (up to 2 MiB) for a transcript or JSON text for WAV. Optional server-only SARVAM_API_KEY enables this path. Missing key returns 503. Set variables in Production and redeploy. Both endpoints share a per-user/IP DRF throttle of 20 requests/minute per cache. Use platform rate limits for global cost control.
+- HTTPS and microphone permission are required. Without Sarvam, recognition and synthesis depend on browser and OS language support. Browser recognition may use external processing. With Gemini enabled, a missing recognition API or a retry after a recognition service failure uses the existing /api/chat/transcribe/ recorder. Tap the microphone again to finish recording. Typed messages remain available. Assistant history is page-local. Existing complaint sessions persist as usual. Start over clears local context.
+- Verified citizens use the existing chat session, message and confirm APIs. Only the explicit confirmation button files a draft. Tracking starts from the signed-in user's own list. No voice command changes a filed case. No migration required.

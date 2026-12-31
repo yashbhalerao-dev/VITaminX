@@ -1,0 +1,44 @@
+#nv-voice {
+  position:fixed; z-index:80; right:max(12px,env(safe-area-inset-right));
+  bottom:max(14px,env(safe-area-inset-bottom)); color:#281532;
+  font: 16px/1.45 Mukta,system-ui,sans-serif;
+}
+#nv-voice [hidden] {display:none!important}
+#nv-voice button,#nv-voice select,#nv-text {
+  font:inherit; cursor:pointer; background:#f3ebfb; color:#541579; border:0; border-radius:14px;
+  padding:7px 11px; min-height:42px; font-weight:600;
+}
+#nv-voice button:hover {filter:brightness(.93)}
+#nv-voice button:disabled {opacity:.6;cursor:wait}
+#nv-voice :focus-visible {outline:3px solid #ed9500;outline-offset:1px}
+#nv-voice #nv-launch {
+  display:grid;place-items:center;width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(145deg,#882bb8,#461260);color:white;
+  box-shadow:0 5px 18px #36115550;border:2px solid white;
+}
+#nv-panel {display:flex;flex-direction:column;width:min(390px,calc(100vw - 24px));
+  height:min(610px,calc(100dvh - 36px));border-radius:22px;overflow:auto;
+  background:#fff;box-shadow:0 10px 55px #2c0a4740;border:1px solid #e1d5ea}
+#nv-voice .nv-head,.nv-tools,#nv-form {display:flex;align-items:center;gap:7px;padding:9px 12px}
+#nv-voice .nv-head {background:linear-gradient(110deg,#47145c,#8026a6);color:white}
+.nv-head strong {flex:1;font-size:17px}
+#nv-voice .nv-head button {background:#ffffff20;color:white;font-size:24px;width:42px;line-height:1}
+#nv-voice .nv-tools {justify-content:space-between;flex-wrap:wrap;font-size:14px}
+#nv-voice label {display:flex;align-items:center;gap:4px;margin:0;font-size:14px}
+#nv-voice input[type=checkbox] {width:18px;height:18px;accent-color:#661b87}
+#nv-log {flex:1;min-height:95px;overflow:auto;overscroll-behavior:contain;background:#f8f5fb;padding:12px;overflow-wrap:anywhere}
+#nv-log>div {background:white;white-space:pre-line;border-radius:4px 16px 16px;padding:10px 13px;
+  margin:0 16px 9px 0;box-shadow:0 1px 3px #32124818}
+#nv-log>div.nv-own {margin:0 0 9px 32px;background:#601881;color:white;border-radius:16px 4px 16px 16px}
+#nv-log small {display:block;color:#60486d;margin:5px}
+#nv-log button,#nv-log a {display:block;margin:7px 0;text-align:left;max-width:100%;white-space:normal}
+#nv-voice a {color:#601881;text-decoration:underline}
+#nv-state {padding:0 14px;font-size:14px;color:#5a3369}
+#nv-voice[data-state=error] #nv-state {color:#a2232e}
+#nv-voice #nv-text {flex:1;min-width:0;background:white;border:1px solid #bcacc7;color:#291438;cursor:text;font-weight:400}
+#nv-voice #nv-send,#nv-voice #nv-log .nv-submit {background:#641786;color:white}
+#nv-voice #nv-mic {background:#ffca4d;color:#351047}
+#nv-voice[data-state=listen] #nv-mic {background:#ac1839;color:white}
+#nv-form button {display:grid;place-items:center;width:43px}
+#nv-form .icon {width:21px;height:21px}
+@media print {#nv-voice{display:none}}
