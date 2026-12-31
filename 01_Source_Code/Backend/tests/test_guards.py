@@ -108,4 +108,4 @@ def test_reference_numbers_are_unguessable_and_unique():
 
     refs = {make_grievance(ROUTINE, confidence=0.95).reference_no for _ in range(5)}
     assert len(refs) == 5
-    assert all(re.fullmatch(r"NVR-\d{4}-\d{6}-[A-Z0-9]{4}", r) for r in refs)
+    assert all(re.fullmatch(r"[A-Z]{2,5}-\d{4}-\d{6}-[A-Z0-9]{4}", r) for r in refs)

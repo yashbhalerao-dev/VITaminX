@@ -44,5 +44,7 @@ def test_retrieval_survives_an_embedding_outage(monkeypatch):
 
     monkeypatch.setattr(GeminiEmbedder, "embed", down)
     local = retrieval.active_embedder_and_index()[1]
-    monkeypatch.setattr(retrieval, "active_embedder_and_index", lambda: (GeminiEmbedder.__new__(GeminiEmbedder), local))
+    broken = GeminiEmbedder.__new__(GeminiEmbedder)
+    broken.name = "gemini:test"  # the query cache is keyed by embedder name
+    monkeypatch.setattr(retrieval, "active_embedder_and_index", lambda: (broken, local))
     assert retrieval.search(ROUTINE, k=3)
