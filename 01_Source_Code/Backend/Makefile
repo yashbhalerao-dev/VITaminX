@@ -16,10 +16,10 @@ test:             ## the automated tests (SQLite in memory)
 	python -m pytest
 
 lint:
-	ruff check .
+	ruff check . ../Frontend --config ruff.toml
 
 check:            ## everything CI runs
-	ruff check . && python manage.py check && python manage.py makemigrations --check --dry-run && python -m pytest
+	ruff check . ../Frontend --config ruff.toml && python manage.py check && python manage.py makemigrations --check --dry-run && python -m pytest
 
 live:             ## check your Gemini / Langfuse / database / Cloudinary keys (reads .env)
 	python scripts/verify_live.py
@@ -34,4 +34,4 @@ e2e:              ## real-browser walk through both experiences; needs a running
 	python scripts/e2e.py --password "$(PASSWORD)"
 
 docker:
-	docker compose up --build
+	docker compose --env-file .env -f ../Other_Files/docker-compose.yml up --build

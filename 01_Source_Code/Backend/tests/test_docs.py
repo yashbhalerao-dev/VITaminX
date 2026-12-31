@@ -13,13 +13,13 @@ def _plain(route: str) -> str:
 
 
 def test_every_api_route_is_documented():
-    text = (ROOT / "docs" / "API.md").read_text()
+    text = (ROOT.parent / "Other_Files" / "docs" / "API.md").read_text()
     missing = [r for r in (f"/api/{_plain(p.pattern)}" for p in api_urls.urlpatterns) if r not in text]
     assert not missing, f"Add these routes to docs/API.md: {missing}"
 
 
 def test_every_page_is_listed_in_the_readme():
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    text = (ROOT.parent.parent / "02_Documentation" / "README.md").read_text(encoding="utf-8")
     pages = [f"/{_plain(p.pattern)}" for p in web_urls.urlpatterns if _plain(p.pattern) not in {"", "manifest.webmanifest", "sw.js", "offline/"}]
     # pages that share a table row are written as one path in the readme; accept a match on the first path segment
     missing = [p for p in pages if p not in text and p.rsplit("/", 2)[0] + "/" not in text]

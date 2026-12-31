@@ -20,4 +20,4 @@ mean proven with live external services or approved for production.
 
 Not started in this work, and not audited. Do not start until the core work is merged and accepted.
 
-The files in [docs/agent-work/core-audit/](docs/agent-work/core-audit/) are the earlier session's record and are superseded by this page.
+The files in [docs/agent-work/core-audit/](docs/agent-work/core-audit) are the earlier session's record and are superseded by this page.

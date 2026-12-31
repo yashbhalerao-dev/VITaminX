@@ -10,7 +10,7 @@ from django.db import transaction
 
 from .models import Category, Department, HistoricalCase
 
-SEED_DIR = Path(settings.BASE_DIR) / "data" / "seed"
+SEED_DIR = Path(settings.DATABASE_DIR) / "seed"
 
 REQUIRED = {
     "department_directory.csv": {"department_id", "department_name", "service_scope", "mock_webhook_id", "is_real_contact"},

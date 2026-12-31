@@ -163,7 +163,7 @@ def test_every_template_icon_exists_in_the_sprite():
     import re
     from pathlib import Path
 
-    root = Path(__file__).resolve().parent.parent / "web"
+    root = Path(__file__).resolve().parents[2] / "Frontend" / "web"
     sprite = (root / "static/web/icons.svg").read_text(encoding="utf-8")
     have = set(re.findall(r'id="i-([a-z0-9-]+)"', sprite))
     used = set()

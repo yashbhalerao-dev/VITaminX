@@ -18,7 +18,7 @@ from pathlib import Path
 LANGS = ("en", "hi", "mr")
 LANG_COOKIE = "nv_lang"
 LANG_NAMES = {"en": "English", "hi": "हिन्दी", "mr": "मराठी"}
-SEED = Path(__file__).resolve().parents[2] / "data" / "seed"
+SEED = Path(__file__).resolve().parents[3] / "Database" / "seed"
 
 
 @lru_cache(maxsize=1)

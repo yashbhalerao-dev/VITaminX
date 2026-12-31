@@ -44,11 +44,11 @@ def test_hindi_and_marathi_are_really_translated():
 
 def _used_keys():
     literal, dynamic = set(), set()
-    for path in list((ROOT / "web" / "templates").rglob("*.html")):
+    for path in list((ROOT.parent / "Frontend" / "web" / "templates").rglob("*.html")):
         text = path.read_text(encoding="utf-8")
         literal |= set(re.findall(r"{%\s*t\s+'([\w.]+)'", text))
         literal |= set(re.findall(r"{%\s*t\s+\"([\w.]+)\"", text))
-    for path in (ROOT / "web" / "static" / "web" / "js").glob("*.js"):
+    for path in (ROOT.parent / "Frontend" / "web" / "static" / "web" / "js").glob("*.js"):
         text = path.read_text(encoding="utf-8")
         literal |= set(re.findall(r"\bT\(\s*[\"']([\w.]+)[\"']", text))
         literal |= set(re.findall(r"\bhasT\(\s*[\"']([\w.]+)[\"']", text))
@@ -68,7 +68,7 @@ def test_every_key_used_in_templates_and_scripts_exists():
 
 def test_scripts_do_not_use_page_only_keys():
     """page.* keys are rendered by the server and are not sent to the browser."""
-    for path in (ROOT / "web" / "static" / "web" / "js").glob("*.js"):
+    for path in (ROOT.parent / "Frontend" / "web" / "static" / "web" / "js").glob("*.js"):
         text = path.read_text(encoding="utf-8")
         assert not re.search(r"\bT\(\s*[\"']page\.", text), path.name
 
@@ -102,9 +102,9 @@ def test_labels_cover_every_category_department_and_taluka(lang):
     import csv
     from core import geo
 
-    labels = json.loads((ROOT / "data" / "seed" / "labels_i18n.json").read_text(encoding="utf-8"))
-    cats = list(csv.DictReader((ROOT / "data" / "seed" / "grievance_category_master.csv").open(encoding="utf-8-sig")))
-    deps = list(csv.DictReader((ROOT / "data" / "seed" / "department_directory.csv").open(encoding="utf-8-sig")))
+    labels = json.loads((ROOT.parent / "Database" / "seed" / "labels_i18n.json").read_text(encoding="utf-8"))
+    cats = list(csv.DictReader((ROOT.parent / "Database" / "seed" / "grievance_category_master.csv").open(encoding="utf-8-sig")))
+    deps = list(csv.DictReader((ROOT.parent / "Database" / "seed" / "department_directory.csv").open(encoding="utf-8-sig")))
     if lang == "en":
         return
     for c in cats:

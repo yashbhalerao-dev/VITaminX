@@ -7,7 +7,7 @@ in Marathi, Hindi or English (typed or spoken, with photos). Agents turn it into
 draft, a policy gate decides who handles it, and officers work it from their own dashboard with the reasons in front of them. Every
 step is traced and written to an audit log. The AI never rejects a complaint and never closes one.
 
-**Version 4.0.** Documentation: [API reference](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [v4 design notes](docs/V4_DESIGN.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+**Version 4.0.** Documentation: [API reference](../01_Source_Code/Other_Files/docs/API.md) · [Architecture](../01_Source_Code/Other_Files/docs/ARCHITECTURE.md) · [v4 design notes](../01_Source_Code/Other_Files/docs/V4_DESIGN.md) · [Security](../01_Source_Code/Other_Files/SECURITY.md) · [Changelog](../01_Source_Code/Other_Files/CHANGELOG.md)
 
 ## What the system guarantees
 
@@ -88,14 +88,17 @@ Decision ──► human review queue   |   AI administrative resolution (pendin
 Action Agent ──► assign department and officer · work-order webhook (mock) · notify citizen
 ```
 
-Every arrow is a span in a trace (`/officer/ai-activity/`, supervisors only) and, when keys are set, is exported to Langfuse. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for diagrams and the data model.
+Every arrow is a span in a trace (`/officer/ai-activity/`, supervisors only) and, when keys are set, is exported to Langfuse. See [docs/ARCHITECTURE.md](../01_Source_Code/Other_Files/docs/ARCHITECTURE.md) for diagrams and the data model.
 
 ## Run it
+
+Application commands are run from `01_Source_Code/Backend/`. The full steps are in the [installation guide](../06_Setup_Instructions/Installation_Guide.md).
 
 ### Locally (Python 3.11 or newer; the test suite was run on 3.11, 3.12 and 3.13)
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+cd 01_Source_Code/Backend
 pip install -r requirements.txt
 cp .env.example .env                                   # optional; everything works with no keys
 python manage.py migrate
@@ -110,7 +113,7 @@ Open <http://localhost:8000/>. A `Makefile` wraps these steps (`make setup run`,
 ```bash
 cp .env.example .env        # set DJANGO_SECRET_KEY to any long random string
                             # to use another address than localhost, add it to DJANGO_ALLOWED_HOSTS (keep 127.0.0.1 for the health check)
-docker compose up --build   # the app and PostgreSQL; migrates and loads the reference data on first start
+docker compose --env-file .env -f ../Other_Files/docker-compose.yml up --build   # the app and PostgreSQL; migrates and loads the reference data on first start
 ```
 
 The environment where this was built has no Docker daemon, so `docker build` and `docker compose up` themselves were not run.
@@ -193,7 +196,7 @@ and the trace says so.
    ```
    If you use Gemini, `export GEMINI_API_KEY=...` first so the history is embedded with the same model the app will use for searching.
    The running app on Vercel then uses the **pooled** string as `DATABASE_URL`.
-2. **Vercel**: import the repository (framework: Other). `vercel.json` routes everything to `config/wsgi.py` and registers a daily
+2. **Vercel**: import the repository (framework: Other). `vercel.json` (at the repository root) routes everything to `01_Source_Code/Backend/config/wsgi.py` and registers a daily
    cron for `/api/cron/sla/` (the free plan allows one run a day; a supervisor can also press "Run deadline check now" on the insights page).
    Set `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `DATABASE_URL`, `CRON_SECRET`, `NIVARAN_DEMO_MODE`
    and the optional keys above in the project settings, never in the repository. Static files are served by WhiteNoise; there is no build step.
@@ -225,7 +228,7 @@ and the trace says so.
 
 ## API
 
-JSON under `/api/`; the full list with request and response details is in [docs/API.md](docs/API.md), and a test fails
+JSON under `/api/`; the full list with request and response details is in [docs/API.md](../01_Source_Code/Other_Files/docs/API.md), and a test fails
 if a route is missing from it. Citizen endpoints need a signed-in citizen (and, for filing, a confirmed mobile number); officer endpoints need
 a signed-in staff account (session cookie, CSRF enforced on writes) or the optional `X-Officer-Key` service header. Officers see their own
 department; supervisors see everything. Add `?lang=en|hi|mr` to get names and messages in that language.
@@ -238,7 +241,7 @@ Work orders go to a mock webhook per department (`MOCK-WEBHOOK-Dxxx` from the de
 pip install -r requirements-dev.txt
 pytest                                   # 279 tests, offline, SQLite
 TEST_DATABASE_URL=postgres://user:pass@host/db pytest      # the same tests on PostgreSQL
-ruff check .
+ruff check . ../Frontend --config ruff.toml
 python scripts/mutation_check.py         # breaks 25 safety rules on purpose; the tests must notice each one
 ```
 
@@ -255,6 +258,8 @@ python scripts/verify_live.py                                              # you
 GitHub Actions (`.github/workflows/ci.yml`) runs lint, the tests on SQLite and PostgreSQL, the browser flows and the accessibility scan.
 
 ## What has and has not been verified
+
+**Current run (31 December 2026, after the move to this folder layout):** 342 of 346 tests pass and 4 fail, on both SQLite and PostgreSQL 16. The browser script passes 112 checks and fails 3. The untouched earlier layout gave the same results on SQLite and in the browser. See [Test_Cases.pdf](../04_Test_Cases/Test_Cases.pdf). The older measurements below are kept as written at the time.
 
 Measured on version 4 in the environment where this was built (SQLite):
 
@@ -306,18 +311,19 @@ urgent cases outweigh many minor ones. Confidential complaints are counted separ
 ## Layout
 
 ```
-config/      Django settings, URLs, WSGI (Vercel entry), security headers
-core/        Category Master, departments, historical cases, seed loader, demo-case command, the English/Hindi/Marathi catalogue (core/i18n), device-position helper
-accounts/    roles (citizen, officer, supervisor, admin), sign-up, one-time codes, the two sign-in doors, page access rules, database-backed lockout
-grievances/  Grievance, incident groups, events, audit log, work orders, notifications, photos, notes, chat sessions, contact messages
-agents/      intake, retrieval, policy, priority, grouping, sla, orchestrator, actions, assignment, photos, vision, speech, privacy, tracing, LLM gateway
-api/         REST endpoints and serialisers
-web/         templates, CSS, vanilla JS (no build step), fonts, icons, vendored Leaflet
-tests/       policy, guards, API, privacy, web, accounts, grouping, SLA, photos, v3 API, v4 access rules, languages, channels, docs, evaluation safety
-scripts/     e2e, a11y, loadtest, race_check, mutation_check, verify_live, evaluation helpers
-docs/        API reference, architecture, v4 design notes and UI contract
-data/seed/   reference data (synthetic category master, departments, history)
+01_Source_Code/
+  Frontend/web/    templates, CSS, vanilla JS (no build step), fonts, icons, Leaflet, page views
+  Backend/         manage.py, config, accounts, agents, api, core, grievances, tests, scripts
+  Database/        seed/ (synthetic reference data), HackFusion_Policy_Updates/ (V2-V4 policy packs)
+  Other_Files/     Docker files, license, project notes, docs/ (API, architecture, v4 design)
+02_Documentation/  this file, project overview, architecture diagram
+03_Demo/           screenshots from a local run with demo data
+04_Test_Cases/     test case report and the official policy data pack
+05_Presentation/   project presentation
+06_Setup_Instructions/  installation, requirements, environment configuration
 ```
+
+Database migrations stay inside their Django apps (`Backend/*/migrations/`).
 
 Licences and credits: fonts Mukta and Yatra One (SIL OFL); icons Lucide (ISC); maps Leaflet (BSD-2) with OpenStreetMap tiles
 (© OpenStreetMap contributors, ODbL). The reference dataset is synthetic.

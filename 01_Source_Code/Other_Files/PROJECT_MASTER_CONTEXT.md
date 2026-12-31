@@ -598,7 +598,7 @@ niva-de-diva/
 
 | Document when present | Link and responsibility |
 |---|---|
-| README.md | Put `[Project master context](./PROJECT_MASTER_CONTEXT.md)` near the top. Keep runnable setup and demo links here. |
+| README.md | Put `[Project master context](PROJECT_MASTER_CONTEXT.md)` near the top. Keep runnable setup and demo links here. |
 | CLAUDE.md and AGENTS.md | Use the same root link in onboarding instructions. Keep repository-specific operating rules here. |
 | ROADMAP.md | Link to `./PROJECT_MASTER_CONTEXT.md#10-roadmap-and-verification`. Track issue IDs, priority, owner, blockers and acceptance conditions. |
 | CONTINUATION_LOG.md | Link to `./PROJECT_MASTER_CONTEXT.md#8-implementation-audit`. Append evidence and the next safe step. |

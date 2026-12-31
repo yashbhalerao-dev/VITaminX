@@ -1,13 +1,14 @@
-# Nivaran web app. Build: docker build -t nivaran .   Run: see docker-compose.yml
+# Nivaran web app. Build from the repository root: docker build -f 01_Source_Code/Other_Files/Dockerfile -t nivaran .
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
 
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+COPY 06_Setup_Instructions/Requirements.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt
 
 COPY . .
+WORKDIR /app/01_Source_Code/Backend
 # Static files are collected at build time; WhiteNoise serves them.
 RUN DJANGO_SECRET_KEY=build-only-not-used python manage.py collectstatic --noinput \
     && useradd --create-home --uid 10001 nivaran && chown -R nivaran /app

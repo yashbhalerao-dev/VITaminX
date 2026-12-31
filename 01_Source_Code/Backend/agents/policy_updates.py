@@ -29,7 +29,7 @@ from grievances.models import OPEN_STATUSES, Grievance, PolicyCaseDecision, Work
 
 from . import actions, places
 
-POLICY_PACK_DIR = Path(settings.BASE_DIR) / "HackFusion_Policy_Updates"
+POLICY_PACK_DIR = Path(settings.DATABASE_DIR) / "HackFusion_Policy_Updates"
 VALID_FIELD_TYPES = {"text", "integer", "boolean", "enum"}
 VALID_EVIDENCE_MODES = {"before_after", "officer_note"}
 VALID_PRIORITIES = {"LOW", "MEDIUM", "HIGH", "CRITICAL"}

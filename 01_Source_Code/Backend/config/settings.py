@@ -4,6 +4,7 @@ Everything environment-specific comes from environment variables (or a local .en
 so the same code runs on a laptop (SQLite), on Vercel + Neon (Postgres) or in Docker.
 """
 import os
+import sys
 from pathlib import Path
 
 import dj_database_url
@@ -11,6 +12,11 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
+# Submission layout: the web app (templates, static files, page views) and the reference data live beside Backend/.
+FRONTEND_DIR = BASE_DIR.parent / "Frontend"
+DATABASE_DIR = BASE_DIR.parent / "Database"
+if str(FRONTEND_DIR) not in sys.path:
+    sys.path.append(str(FRONTEND_DIR))
 
 
 def env_bool(name: str, default: bool = False) -> bool:

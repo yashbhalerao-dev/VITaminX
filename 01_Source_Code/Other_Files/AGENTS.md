@@ -1,5 +1,7 @@
 # Instructions for AI development agents
 
+Run the commands below from `01_Source_Code/Backend/` (lint with `ruff check . ../Frontend --config ruff.toml`).
+
 1. Read [PROJECT_MASTER_CONTEXT.md](PROJECT_MASTER_CONTEXT.md) for requirements. Its section 8 predates the code; check the source for implementation status.
 2. Work on your own branch. Never push to `main` or force-push without authorization.
 3. Keep your roadmap and log in `docs/agent-work/<your-area>/`. Never edit another agent's folder.
