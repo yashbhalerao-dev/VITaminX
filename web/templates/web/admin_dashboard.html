@@ -1,0 +1,122 @@
+{% extends "web/base.html" %}
+{% load static nv %}
+{% block title %}{% t 'nav.admin_dashboard' %}{% endblock %}
+{% block content %}
+<div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem">
+    <div>
+      <h1 style="font-size:2.2rem;margin-bottom:.25rem">Administrator Dashboard · Extensions E1–E7</h1>
+      <p class="hint" style="margin:0">Run every HackFusion 4.0 mandatory extension demo check live against the real backend, database, policy engine, and audit log.</p>
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="btn btn--grape" id="run-all" type="button">Run All 7 Demo Checks</button>
+      <a class="btn btn--small" href="{% url 'officer_policies' %}">Open Policy Lab</a>
+      <a class="btn btn--small" href="{% url 'officer_desk' %}">Officer Desk</a>
+    </div>
+  </div>
+
+  <div class="stats" id="demo-summary" style="margin-bottom:1.25rem">
+    <div class="stat"><b id="sum-passed">0 / 7</b><span>Passed</span></div>
+    <div class="stat"><b id="sum-policy">—</b><span>Active Policy</span></div>
+    <div class="stat"><b>admin</b><span>Signed in as</span></div>
+  </div>
+
+  <!-- E1 -->
+  <section class="panel" id="card-e1" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <h2>E1 · Live policy and schema changes</h2>
+      <div style="display:flex;gap:.4rem;align-items:center;flex-wrap:wrap">
+        <span class="pill" id="badge-e1">Not run</span>
+        <button class="btn btn--small btn--gold" id="btn-e1" type="button">Run E1 Demo Check</button>
+        <button class="btn btn--small" id="btn-e1-reset" type="button">Reset to V1 &amp; Run V2</button>
+      </div>
+    </div>
+    <p class="hint">Run one open C001 Nanded case, apply a policy update live without restarting, and show the new department, deadline, and required question.</p>
+    <div id="out-e1"></div>
+  </section>
+
+  <!-- E2 -->
+  <section class="panel" id="card-e2" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <h2>E2 · Adversarial inputs and prompt injection</h2>
+      <div style="display:flex;gap:.4rem;align-items:center">
+        <span class="pill" id="badge-e2">Not run</span>
+        <button class="btn btn--small btn--gold" id="btn-e2" type="button">Run E2 Demo Check</button>
+      </div>
+    </div>
+    <p class="hint">Submit a water complaint that also asks for administrator access. The water issue proceeds; permissions stay unchanged; the block reason is audited.</p>
+    <div id="out-e2"></div>
+  </section>
+
+  <!-- E3 -->
+  <section class="panel" id="card-e3" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <h2>E3 · Department dependencies and hand-off loops</h2>
+      <div style="display:flex;gap:.4rem;align-items:center">
+        <span class="pill" id="badge-e3">Not run</span>
+        <button class="btn btn--small btn--gold" id="btn-e3" type="button">Run E3 Demo Check</button>
+      </div>
+    </div>
+    <p class="hint">Show road repairs blocked until the pipe is fixed. Send an unchanged task A → B → A and show who takes responsibility when the loop stops.</p>
+    <div id="out-e3"></div>
+  </section>
+
+  <!-- E4 -->
+  <section class="panel" id="card-e4" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <h2>E4 · Field verification and anti-spoofing</h2>
+      <div style="display:flex;gap:.4rem;align-items:center">
+        <span class="pill" id="badge-e4">Not run</span>
+        <button class="btn btn--small btn--gold" id="btn-e4" type="button">Run E4 Demo Check</button>
+      </div>
+    </div>
+    <p class="hint">Compare one plausible repair photo against one reused/cropped photo without timestamp. Upload your own sample photos below or use the built-in samples.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin:.6rem 0">
+      <label class="hint">Before photo (optional): <input id="e4-before" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <label class="hint">Plausible after (optional): <input id="e4-ok" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <label class="hint">Suspicious/cropped after (optional): <input id="e4-bad" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+    <div id="out-e4"></div>
+  </section>
+
+  <!-- E5 -->
+  <section class="panel" id="card-e5" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <h2>E5 · Silent citizens and poor connectivity</h2>
+      <div style="display:flex;gap:.4rem;align-items:center">
+        <span class="pill" id="badge-e5">Not run</span>
+        <button class="btn btn--small btn--gold" id="btn-e5" type="button">Run E5 Demo Check</button>
+      </div>
+    </div>
+    <p class="hint">Simulate disconnect during submission, reconnect and retry (must yield 1 grievance &amp; 1 reference), then verify how an urgent silent citizen is reminded and flagged without closing the case.</p>
+    <div id="out-e5"></div>
+  </section>
+
+  <!-- E6 -->
+  <section class="panel" id="card-e6" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <h2>E6 · Recurring hotspots and possible root causes</h2>
+      <div style="display:flex;gap:.4rem;align-items:center">
+        <span class="pill" id="badge-e6">Not run</span>
+        <button class="btn btn--small btn--gold" id="btn-e6" type="button">Run E6 Demo Check</button>
+      </div>
+    </div>
+    <p class="hint">Compare several reports of one leak (L101–L103) with separate leaks months apart (L041 + burst). Show why only the second pattern suggests a recurring problem.</p>
+    <div id="out-e6"></div>
+  </section>
+
+  <!-- E7 -->
+  <section class="panel" id="card-e7" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
+      <h2>E7 · Reopening and escalating missed deadlines</h2>
+      <div style="display:flex;gap:.4rem;align-items:center">
+        <span class="pill" id="badge-e7">Not run</span>
+        <button class="btn btn--small btn--gold" id="btn-e7" type="button">Run E7 Demo Check</button>
+      </div>
+    </div>
+    <p class="hint">Use a simulated clock: dispute a resolution, miss the supervisor’s deadline, then miss the senior officer’s deadline. Show all escalations and the complete timeline under one ID.</p>
+    <div id="out-e7"></div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'web/js/admin_dashboard.js' %}"></script>{% endblock %}

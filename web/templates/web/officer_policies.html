@@ -1,0 +1,51 @@
+{% extends "web/base.html" %}
+{% load static nv %}
+{% block title %}{% t 'nav.policies' %}{% endblock %}
+{% block content %}
+<div class="wrap">
+  <p><a href="{% url 'officer_desk' %}">&larr; {% t 'case.back' %}</a></p>
+  <h1 style="font-size:2.1rem">HackFusion 4.0 · Live Policy Lab &amp; Controls</h1>
+  <p class="hint">Apply policy &amp; schema updates live without restarting, test invalid bundles, inspect blocked prompt injections, and advance the simulated clock for deadline escalation and silent-citizen checks.</p>
+
+  <div class="panel" id="policy-status">
+    <h2>Active Policy &amp; Snapshots (E1)</h2>
+    <div id="active-info"><p class="empty">Loading policy snapshots…</p></div>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <h2>Apply Snapshot Live (V2 → V3 → V4)</h2>
+      <p class="hint">Versions activate sequentially. Replaying an identical update is idempotent and creates no duplicate work orders.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem" id="pack-buttons"></div>
+      <div id="policy-result" style="margin-top:1rem"></div>
+    </div>
+    <div class="panel">
+      <h2>Test Invalid V3 Updates (Negative Demo)</h2>
+      <p class="hint">Each replaces only the category master in a copy of V3. Every error must reject the entire update and keep the previous version active.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem" id="invalid-buttons"></div>
+      <div id="invalid-result" style="margin-top:1rem"></div>
+    </div>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <h2>Simulated Clock (E5 Reminders &amp; E7 Escalations)</h2>
+      <p class="hint">Advance a simulated clock without changing real system time to test missed deadlines (Duty Officer → Supervisor → Senior → Human Intervention) and silent-citizen reminders.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-top:0.75rem">
+        <input id="clock-iso" type="text" placeholder="ISO timestamp (optional)" style="flex:1;min-width:200px">
+        <input id="clock-ref" type="text" placeholder="Case ref (optional)" style="width:180px">
+        <button class="btn btn--small" id="adv-12h" type="button">+12h</button>
+        <button class="btn btn--small" id="adv-24h" type="button">+24h</button>
+        <button class="btn btn--small btn--gold" id="adv-go" type="button">Advance Clock</button>
+      </div>
+      <div id="clock-result" style="margin-top:1rem"></div>
+    </div>
+    <div class="panel">
+      <h2>Blocked Prompt Injections (E2)</h2>
+      <p class="hint">Adversarial directives inside complaints or retrieved cases are treated as passive data; unauthorized actions are blocked and logged here.</p>
+      <div id="sec-blocks"><p class="empty">Loading…</p></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'web/js/policies.js' %}"></script>{% endblock %}
