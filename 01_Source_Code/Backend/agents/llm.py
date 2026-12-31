@@ -53,6 +53,22 @@ def _post(url: str, headers: dict, payload: dict, timeout: float) -> dict:
             return resp.json()
         except requests.RequestException as exc:  # network, timeout, HTTP error
             last = exc
+    # Never log raw responses, prompts, request URLs or authorization headers.
+    response = getattr(last, "response", None)
+    code = getattr(response, "status_code", 0)
+    reason = type(last).__name__
+    if response is not None:
+        try:
+            error = response.json()["error"]
+            for item in error.get("details", []):
+                value = item.get("reason")
+                if value in {"API_KEY_INVALID", "API_KEY_SERVICE_BLOCKED", "API_KEY_HTTP_REFERRER_BLOCKED",
+                             "API_KEY_IP_ADDRESS_BLOCKED", "SERVICE_DISABLED", "BILLING_DISABLED", "API_KEY_EXPIRED"}:
+                    reason = value
+                    break
+        except (ValueError, KeyError, AttributeError, TypeError):
+            pass
+    log.warning("provider_status=%s reason=%s", code, reason)
     raise LLMUnavailable(f"LLM request failed: {last}")
 
 

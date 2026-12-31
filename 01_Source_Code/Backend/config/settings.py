@@ -180,7 +180,7 @@ NIVARAN = {
     # LLM: "auto" uses Gemini when GEMINI_API_KEY is set, else rules-only (offline) mode.
     "SARVAM_API_KEY": os.getenv("SARVAM_API_KEY", ""),
     "LLM_PROVIDER": os.getenv("LLM_PROVIDER", "auto"),  # auto | gemini | openai_compatible | none
-    "GEMINI_API_KEY": os.getenv("GEMINI_API_KEY", ""),
+    "GEMINI_API_KEY": os.getenv("GEMINI_API_KEY", "").strip(),
     "GEMINI_MODEL": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
     "GEMINI_EMBED_MODEL": os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-001"),
     "GEMINI_EMBED_DIM": int(os.getenv("GEMINI_EMBED_DIM", "768")),

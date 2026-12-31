@@ -115,7 +115,7 @@ def file_complaint(page, text, lang_note="", consent=False):
     page.click("button.btn--leaf")  # confirm the draft; the browser is asked for the position here
     page.wait_for_selector("a[href^='/track/']", timeout=30000)
     ref = page.get_attribute("a[href^='/track/']", "href").strip("/").split("/")[-1]
-    expect(f"filed a complaint {lang_note}".strip(), ref.startswith("NVR-"), ref)
+    expect(f"filed a complaint {lang_note}".strip(), re.fullmatch(r"[A-Z]{2,5}-\d{4}-\d{6}-[A-Z0-9]{4}", ref) is not None, ref)
     return ref
 
 
