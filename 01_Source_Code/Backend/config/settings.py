@@ -96,9 +96,17 @@ TEMPLATES = [
 ]
 
 # --- Database: SQLite locally, Neon/any Postgres when DATABASE_URL is set -------------------
+# The running app uses DATABASE_URL (Neon: pooled). Schema commands use DIRECT_URL (Neon: unpooled) when it is set.
+SCHEMA_COMMANDS = {"migrate", "showmigrations", "sqlmigrate", "dbshell"}
+database_url = os.getenv("DATABASE_URL", "")
+if os.getenv("DIRECT_URL") and sys.argv[1:2] and sys.argv[1] in SCHEMA_COMMANDS:
+    database_url = os.environ["DIRECT_URL"]
+if not database_url and os.getenv("VERCEL"):
+    raise RuntimeError("Set DATABASE_URL: SQLite cannot be used on Vercel.")
+
 DATABASES = {
-    "default": dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+    "default": dj_database_url.parse(
+        database_url or f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
         conn_max_age=int(os.getenv("DB_CONN_MAX_AGE", "0")),
     )
 }
