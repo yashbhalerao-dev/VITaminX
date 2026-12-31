@@ -4,7 +4,8 @@
       "src": "01_Source_Code/Backend/config/wsgi.py",
       "use": "@vercel/python",
       "config": {
-        "maxLambdaSize": "50mb"
+        "maxLambdaSize": "50mb",
+        "excludeFiles": "{02_Documentation,03_Demo,04_Test_Cases,05_Presentation}/**"
       }
     }
   ],
