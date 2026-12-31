@@ -35,7 +35,7 @@ function silence() {
     state("ready");
   }
 }
-async function speak(text, privateData = false) {
+async function speak(text, privateData = false, token = null) {
   silence();
   if (!sound.checked || panel.hidden || !text) return;
   const id = speechId;
@@ -45,11 +45,12 @@ async function speak(text, privateData = false) {
     silence();
     if (!ok) state("error", t("audio"));
   };
-  if (!privateData && sarvam && !disabledCloud && text.length <= 1000) {
+  const voice = window.speechSynthesis?.getVoices().find(v => v.lang.startsWith(lang));
+  if (!privateData && ((sarvam && !disabledCloud) || (token && !voice)) && text.length <= 1000) {
     try {
       const res = await fetch("/api/voice/speech/", {method:"POST",
         headers:{"Content-Type":"application/json","X-CSRFToken":csrfToken()},
-        body:JSON.stringify({text,language:lang}), signal:AbortSignal.timeout(20000)});
+        body:JSON.stringify(token ? {speech_token:token,language:lang} : {text,language:lang}), signal:AbortSignal.timeout(30000)});
       if (!res.ok) throw Error();
       const blob = await res.blob();
       if (id !== speechId) return;
@@ -65,15 +66,14 @@ async function speak(text, privateData = false) {
   if (!window.speechSynthesis) return finish(false);
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = lang + "-IN";
-  const voice = speechSynthesis.getVoices().find(v => v.lang.startsWith(lang));
   if (voice) utterance.voice = voice;
   utterance.onend = () => finish(true);
   utterance.onerror = () => finish(false);
   speechSynthesis.speak(utterance);
 }
-function reply(text, privateData = false) {
+function reply(text, privateData = false, token = null) {
   const row = bubble(text);
-  speak(text, privateData);
+  speak(text, privateData, token);
   return row;
 }
 function cancelInput() {
@@ -179,7 +179,7 @@ async function send(text) {
   const data = await post("voice/help/", {text, history, topic});
   topic = data.topic;
   history = [...history,text,data.answer].slice(-6);
-  const row = reply(data.answer);
+  const row = reply(data.answer, false, data.speech_token);
   row.append(h("small", {}, data.source === "ai" ? "AI" : t("guide")));
 }
 function submit(value) {

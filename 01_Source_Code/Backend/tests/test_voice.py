@@ -60,3 +60,13 @@ def test_speech(api, settings, monkeypatch):
 
     monkeypatch.setattr(requests, "post", offline)
     assert api.post(url, {"language":"mr", "text":"test"}, format="json").status_code == 502
+
+
+def test_cloud_reader_only_accepts_signed_guide(api, monkeypatch):
+    from agents import speech
+
+    monkeypatch.setattr(speech, "available", lambda: True)
+    data = api.post("/api/voice/help/", {"text": "Nivaran"}, format="json").json()
+    token = data["speech_token"]
+    for lang, value in [("hi", token), ("en", token + "x")]:
+        assert api.post("/api/voice/speech/", {"language":lang, "speech_token":value}, format="json").status_code == 400
