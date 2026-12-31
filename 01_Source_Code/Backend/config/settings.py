@@ -218,6 +218,9 @@ NIVARAN = {
     "TWILIO_SMS_FROM": os.getenv("TWILIO_SMS_FROM", ""),
     # One-time codes: auto = really send when an SMS provider / SMTP is set, otherwise show a labelled demo code while DEMO_MODE is on.
     "OTP_MODE": os.getenv("NIVARAN_OTP_MODE", "auto"),  # auto | demo
+    # Per channel: live | demo. When set, it wins over OTP_MODE. live never shows a code and never falls back to demo.
+    "EMAIL_OTP_MODE": os.getenv("EMAIL_OTP_MODE", "").strip().lower(),
+    "SMS_OTP_MODE": os.getenv("SMS_OTP_MODE", "").strip().lower(),
     # v4: a citizen must have a verified account to file. Turn on only for scripts and evaluators that file without signing in.
     "ALLOW_ANONYMOUS_COMPLAINTS": env_bool("NIVARAN_ALLOW_ANONYMOUS", False),
 }

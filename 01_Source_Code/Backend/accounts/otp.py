@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import logging
 import secrets
 from datetime import timedelta
 
@@ -19,7 +20,32 @@ from agents import channels
 
 from .models import OtpChallenge
 
+log = logging.getLogger(__name__)
 TTL_MINUTES, MAX_ATTEMPTS, MAX_SENDS_PER_HOUR = 10, 5, 5
+
+EMAIL_SUBJECT = "VITaminX - Email Verification Code"
+EMAIL_TEXT = """Hello,
+
+Thank you for registering with VITaminX.
+
+Your email verification code is: {code}
+
+This code is valid for {ttl} minutes.
+For security reasons, do not share this code with anyone.
+If you did not request this verification, please ignore this email.
+
+Regards,
+VITaminX Team
+"""
+EMAIL_HTML = """<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;border:1px solid #ddd;border-radius:8px;overflow:hidden">
+<div style="background:#4b2a7b;color:#fff;padding:16px 24px;font-size:20px;font-weight:bold">VITaminX</div>
+<div style="padding:24px;color:#222">
+<p>Hello,</p><p>Thank you for registering with VITaminX.</p><p>Your email verification code is:</p>
+<p style="font-size:32px;font-weight:bold;letter-spacing:8px;text-align:center">{code}</p>
+<p>This code is valid for {ttl} minutes.</p>
+<p>For security reasons, do not share this code with anyone.</p>
+<p>If you did not request this verification, please ignore this email.</p>
+<p>Regards,<br>VITaminX Team</p></div></div>"""
 
 
 class OtpError(Exception):
@@ -40,8 +66,13 @@ def sms_configured() -> bool:
 
 def delivery_mode(channel: str) -> str:
     """live | demo | none. ``demo`` only while NIVARAN_DEMO_MODE is on and no real provider exists for that channel."""
-    mode = settings.NIVARAN.get("OTP_MODE", "auto")
     live = channels.sms_configured() if channel == OtpChallenge.SMS else channels.email_configured()
+    own = settings.NIVARAN.get("SMS_OTP_MODE" if channel == OtpChallenge.SMS else "EMAIL_OTP_MODE", "")
+    if own == "live":
+        return "live" if live else "none"
+    if own == "demo":
+        return "demo"
+    mode = settings.NIVARAN.get("OTP_MODE", "auto")
     if mode == "demo" or (mode == "auto" and not live and settings.NIVARAN.get("DEMO_MODE")):
         return "demo"
     return "live" if live else "none"
@@ -54,6 +85,7 @@ def issue(user, channel: str) -> tuple[OtpChallenge, str | None]:
     if not dest:
         raise OtpError("no_destination")
     mode = delivery_mode(channel)
+    log.warning("otp requested: channel=%s mode=%s", channel, mode)  # never log the code or the destination
     if mode == "none":
         raise OtpError("not_configured")
     now = timezone.now()
@@ -70,7 +102,8 @@ def issue(user, channel: str) -> tuple[OtpChallenge, str | None]:
             if channel == OtpChallenge.SMS:
                 status, delivery = channels.send_sms(dest, text)
             else:
-                status, delivery = channels.send_email(dest, "Your Nivaran code", text)
+                status, delivery = channels.send_email(dest, EMAIL_SUBJECT, EMAIL_TEXT.format(code=code, ttl=TTL_MINUTES),
+                                                       html=EMAIL_HTML.format(code=code, ttl=TTL_MINUTES))
             if status != "SENT":
                 raise OtpError("delivery_failed")
         ch = OtpChallenge.objects.create(user=user, channel=channel, salt=salt, code_hash=_hash(salt, code), created_at=now,

@@ -72,13 +72,15 @@ def send_sms(to_e164: str, body: str) -> tuple[str, str]:
     return "FAILED", "twilio-sms"
 
 
-def send_email(to: str, subject: str, body: str) -> tuple[str, str]:
+def send_email(to: str, subject: str, body: str, html: str | None = None) -> tuple[str, str]:
     """Returns (status, provider)."""
     if not email_configured():
         return "SIMULATED", "simulated"
     try:
-        send_mail(subject, body, getattr(settings, "DEFAULT_FROM_EMAIL", None), [to])
-        return "SENT", "smtp"
+        if send_mail(subject, body, getattr(settings, "DEFAULT_FROM_EMAIL", None), [to], html_message=html):
+            return "SENT", "smtp"
+        log.warning("email failed: nothing was sent")
+        return "FAILED", "smtp"
     except Exception as exc:  # never let a mail failure break the pipeline
         log.warning("email failed: %s", type(exc).__name__)
         return "FAILED", "smtp"

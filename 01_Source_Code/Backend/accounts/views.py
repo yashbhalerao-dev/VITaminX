@@ -160,7 +160,7 @@ def signup_view(request):
                 login(request, user)
                 actions.audit(action="citizen_registered", target=user.get_username()[:40], actor="CITIZEN", tool="accounts.signup",
                               reasoning="New citizen account; mobile number not yet verified")
-                _send_codes(request, user)
+                request.session["otp_problems"] = _send_codes(request, user)  # shown once on the verify page
                 resp = redirect("verify")
                 resp.set_cookie(i18n.LANG_COOKIE, ulang, max_age=365 * 86400, samesite="Lax")
                 return resp
@@ -171,6 +171,7 @@ def _send_codes(request, user, channels_to_send=(OtpChallenge.SMS, OtpChallenge.
     """Send codes; remember demo codes in the session so the verify page can show them once. Returns {channel: error_code}."""
     problems: dict[str, str] = {}
     for ch in channels_to_send:
+        request.session.pop(f"otp_demo_{ch}", None)  # a code from an earlier send is no longer valid
         try:
             _, shown = otp.issue(user, ch)
         except otp.OtpError as exc:
@@ -185,7 +186,7 @@ def _send_codes(request, user, channels_to_send=(OtpChallenge.SMS, OtpChallenge.
 def verify_view(request):
     lang = i18n.request_lang(request)
     p = profile_of(request.user)
-    problems: dict[str, str] = {}
+    problems: dict[str, str] = request.session.pop("otp_problems", {})
     ok = ""
     if request.method == "POST":
         channel = request.POST.get("channel", "")
