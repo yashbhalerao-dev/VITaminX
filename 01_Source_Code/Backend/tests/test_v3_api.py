@@ -336,12 +336,18 @@ def test_purge_command_and_cron(settings, api):
 
 
 # ---------------- officer assignment ----------------
+UNRELATED_ROADS = (
+    ROUTINE,
+    "The footpath paving blocks are broken outside the tehsil office in Mukhed",
+    "The road surface near Kinwat market is badly damaged and full of potholes after the rain",
+)
+
+
 def test_new_cases_go_to_the_least_loaded_officer(make_user):
     a, _ = make_user("a.works@example.com", role="OFFICER", department="Public Works")
     b, _ = make_user("b.works@example.com", role="OFFICER", department="Public Works")
-    first = make_grievance(ROUTINE)
-    second = make_grievance(ROUTINE)
-    third = make_grievance(ROUTINE)
+    # three unrelated road problems: reports of one incident would all go to the lead report's officer
+    first, second, third = (make_grievance(text) for text in UNRELATED_ROADS)
     assert [g.assigned_to_id for g in (first, second, third)] == [a.id, b.id, a.id]
     assert first.status == Status.RESOLVED_PENDING  # routing never changes the decision
     log = AuditLog.objects.filter(action="auto_assign", target=first.reference_no).get()
@@ -351,10 +357,10 @@ def test_new_cases_go_to_the_least_loaded_officer(make_user):
 def test_closed_cases_do_not_count_as_load(make_user):
     a, _ = make_user("a2.works@example.com", role="OFFICER", department="Public Works")
     b, _ = make_user("b2.works@example.com", role="OFFICER", department="Public Works")
-    g1 = make_grievance(ROUTINE)
-    make_grievance(ROUTINE)
+    g1 = make_grievance(UNRELATED_ROADS[0])
+    make_grievance(UNRELATED_ROADS[1])
     close(g1)  # a is free again
-    assert make_grievance(ROUTINE).assigned_to_id == a.id
+    assert make_grievance(UNRELATED_ROADS[2]).assigned_to_id == a.id
 
 
 def test_assignment_ignores_other_departments_and_inactive_staff(make_user):
