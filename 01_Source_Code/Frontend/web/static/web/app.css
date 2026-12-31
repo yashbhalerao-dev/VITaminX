@@ -377,3 +377,5 @@ button.stat[aria-pressed="true"] { outline: 3px solid var(--grape); outline-offs
   .grid--cards tr.row td, .grid--cards tr.row td:first-child { border: 0; padding: .25rem .6rem; }
   .grid--cards tr.row td:nth-child(1), .grid--cards tr.row td:nth-child(2) { grid-column: 1 / -1; }
 }
+
+.showcase-bar{margin:0;padding:.55rem 1rem;background:#fff2ca;text-align:center;color:#392240;font-size:15px}.showcase-bar button{border:0;background:none;font:inherit;color:#601681;font-weight:700;text-decoration:underline;cursor:pointer}

@@ -26,7 +26,7 @@ from core import i18n
 
 
 def _demo_quick_login_enabled() -> bool:
-    return bool(settings.NIVARAN.get("DEMO_MODE") and settings.NIVARAN.get("DEMO_QUICK_LOGIN"))
+    return bool(not settings.DEMO_PORTAL and settings.NIVARAN.get("DEMO_MODE") and settings.NIVARAN.get("DEMO_QUICK_LOGIN"))
 
 
 def _demo_officer_departments():
@@ -63,6 +63,9 @@ def i18n_json(request, lang):
 @public_only
 @ensure_csrf_cookie
 def home(request):
+    if settings.DEMO_PORTAL and not request.user.is_authenticated and request.GET.get("standard") != "1":
+        from .showcase import portal
+        return portal(request)
     departments = []
     if _demo_quick_login_enabled() and not request.user.is_authenticated:
         departments = list(_demo_officer_departments())

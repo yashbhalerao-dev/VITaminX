@@ -2,9 +2,10 @@ from django.urls import path
 
 from accounts import views as account_views
 
-from . import views
+from . import showcase, views
 
 urlpatterns = [
+    path("demo/enter/<slug:slug>/", showcase.enter, name="showcase_enter"),
     path("", views.home, name="home"),
     path("track/", views.track_form, name="track_form"),
     path("track/<str:ref>/", views.track, name="track"),

@@ -40,7 +40,7 @@
       <h2>{% t 'my.data.title' %}</h2>
       <p>{% t 'my.data.text' %}</p>
       <p><a class="btn btn--small" href="/api/me/export/" download>{% include "web/_icon.html" with name="download" %} {% t 'my.data.download' %}</a></p>
-      <details class="faq">
+      {% if not showcase %}<details class="faq">
         <summary>{% t 'my.delete.summary' %}</summary>
         <form id="delete-form" novalidate>
           <div class="field"><label for="del-pw">{% t 'my.delete.password' %}</label><input id="del-pw" type="password" autocomplete="current-password" required></div>
@@ -48,7 +48,7 @@
           <p class="hint" id="del-msg" role="alert"></p>
           <button class="btn btn--danger btn--small" type="submit">{% include "web/_icon.html" with name="trash-2" %} {% t 'my.delete.button' %}</button>
         </form>
-      </details>
+      </details>{% endif %}
     </div>
   </div>
 </div>

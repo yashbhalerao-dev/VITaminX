@@ -13,7 +13,9 @@ from datetime import timedelta
 
 import requests
 from django.conf import settings
-from django.db import DatabaseError
+from django.db import DatabaseError, connection
+
+from accounts.showcase import DATABASE as SHOWCASE_DATABASE
 from django.db.models import Q
 from django.utils import timezone
 
@@ -123,7 +125,7 @@ def dispatch_webhook(wo: WorkOrder) -> None:
     """Deliver one work order and record the outcome. Every attempt carries the same event key, so a repeat is harmless."""
     key = f"{wo.grievance.reference_no}:{wo.pk}"
     body = {**wo.payload, "mock_webhook_id": wo.mock_webhook_id, "event_key": key}
-    url = settings.NIVARAN["WEBHOOK_URL"]
+    url = "" if connection.settings_dict["NAME"] == SHOWCASE_DATABASE else settings.NIVARAN["WEBHOOK_URL"]
     try:
         if not url:
             wo.status, wo.response = "MOCK_DISPATCHED", f"mock receiver receipt {receiver.receive(key, body)}"
@@ -169,7 +171,7 @@ def notify(g: Grievance, event: str, *, trace_id: str = "", extra_url: str = "")
     sent: list[Notification] = []
     sent.append(Notification.objects.create(grievance=g, channel="inapp", recipient_masked="citizen (tracking page)",
                                             subject=subject, body=body, status="SENT", provider="in-app"))
-    if g.consent_to_contact:
+    if g.consent_to_contact and connection.settings_dict["NAME"] != SHOWCASE_DATABASE:
         if g.contact_email:
             status, provider = channels.send_email(g.contact_email, subject, body)
             sent.append(Notification.objects.create(grievance=g, channel="email", recipient_masked=mask_email(g.contact_email),

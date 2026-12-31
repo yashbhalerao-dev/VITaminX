@@ -194,7 +194,7 @@ function renderSlip(fresh = false, capture = true) {
   if (fresh) log.scrollTop = log.scrollHeight;
 }
 
-const PENDING_KEY = "nivaran_pending_submission_v1";
+const PENDING_KEY = window.NIVARAN.demoAccount ? "nivaran_demo_pending_" + window.NIVARAN.demoAccount : "nivaran_pending_submission_v1";
 
 function newIdemKey() {
   return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;

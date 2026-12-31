@@ -217,4 +217,6 @@ def verify_view(request):
 def logout_view(request):
     staff = bool((p := profile_of(request.user)) and p.is_staff_role)
     logout(request)
+    if getattr(request, "showcase", False):
+        return redirect("home")
     return redirect("officer_login" if staff else "home")

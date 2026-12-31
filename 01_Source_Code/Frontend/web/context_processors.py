@@ -14,6 +14,7 @@ def site(request):
     if p:
         name = request.user.get_full_name() or request.user.get_username()
     return {
+        "showcase": getattr(request, "showcase", False),
         "csp_nonce": getattr(request, "csp_nonce", ""),
         "LANG": lang,
         "LANG_CHOICES": [("en", "EN", "English"), ("hi", "हिं", "हिन्दी"), ("mr", "मरा", "मराठी")],

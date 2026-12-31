@@ -204,7 +204,7 @@ class PublicStats(Public):
     The result is reused for a minute (NIVARAN_PUBLIC_STATS_TTL) so a busy public page cannot load the database."""
 
     def get(self, request):
-        ttl = settings.NIVARAN.get("PUBLIC_STATS_TTL", 0)
+        ttl = 0 if getattr(request, "showcase", False) else settings.NIVARAN.get("PUBLIC_STATS_TTL", 0)
         data = cache.get("nivaran:public-stats") if ttl else None
         if data is None:
             data = self.compute()

@@ -1,0 +1,13 @@
+<form method="post" class="dp-card dp-{{ person.role }}" action="{% url 'showcase_enter' person.slug %}">
+  {% csrf_token %}
+  <button type="submit">
+    <span class="dp-avatar" aria-hidden="true">{{ person.initials }}</span>
+    <span class="dp-info">
+      <span class="dp-role">{% if person.role == 'SUPERVISOR' %}District supervisor{% elif person.role == 'OFFICER' %}Department officer{% else %}Citizen{% endif %}</span>
+      <strong>{{ person.name }}</strong>
+      <span class="dp-label">{{ person.label }}</span>
+      {% if person.role == 'CITIZEN' %}<span class="dp-mail">{{ person.email }}</span>{% endif %}
+    </span>
+    <span class="dp-open">Log in →</span>
+  </button>
+</form>

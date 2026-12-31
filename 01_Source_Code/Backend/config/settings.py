@@ -64,10 +64,13 @@ INSTALLED_APPS = [
     "web",
 ]
 
+DEMO_PORTAL = env_bool("NIVARAN_DEMO_PORTAL", False)
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "config.security.SecurityHeadersMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    "accounts.showcase_session.ShowcaseSession",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",

@@ -95,7 +95,7 @@ filters.addEventListener("submit", (e) => e.preventDefault());
     try { (await api("departments/")).forEach((d) => dept.append(h("option", { value: d.department_id }, d.name))); } catch { /* the filter just stays on "Any" */ }
   }
   await loadStats();
-  if (stats && !stats.needs_review) queue = "open";
+  if (stats && !stats.needs_review) queue = window.NIVARAN.demoAccount && !stats.open && stats.total ? "closed" : "open";
   drawTabs();
   drawStats();
   loadList();
