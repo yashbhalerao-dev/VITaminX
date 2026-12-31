@@ -12,8 +12,8 @@ from accounts.showcase import CITIZENS, DATABASE, OFFICERS, ROSTER
 
 @never_cache
 def portal(request, error=False):
-    return render(request, "web/portal.html", {
-        "officers": OFFICERS, "citizens": CITIZENS, "error": error, "nav": "portal",
+    return render(request, "web/home.html", {
+        "officers": OFFICERS, "citizens": CITIZENS, "error": error, "nav": "home",
     }, status=503 if error else 200)
 
 

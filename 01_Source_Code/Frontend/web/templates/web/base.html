@@ -18,7 +18,7 @@
 </head>
 <body class="{% if ME.is_staff %}is-staff{% else %}is-citizen{% endif %}">
   <a class="skip" href="#main">{% t 'common.skip' %}</a>
-  {% if nav != "portal" %}<header class="topbar {% if ME.is_staff %}topbar--staff{% endif %}">
+  <header class="topbar {% if ME.is_staff %}topbar--staff{% endif %}">
     <a class="brand" href="{% if ME.is_staff %}{% url 'officer_desk' %}{% else %}{% url 'home' %}{% endif %}" aria-label="Nivaran">
       <span class="brand__mark" lang="mr">निवारण</span><span class="brand__latin">Nivaran</span>
     </a>
@@ -55,7 +55,7 @@
       {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
       {% for code, short, full in LANG_CHOICES %}<button type="submit" name="lang" value="{{ code }}" lang="{{ code }}" title="{{ full }}" aria-pressed="{% if code == LANG %}true{% else %}false{% endif %}">{{ short }}</button>{% endfor %}
     </form>
-  </header>{% endif %}
+  </header>
   {% if showcase and ME.authenticated %}<form class="showcase-bar" method="post" action="{% url 'logout' %}">{% csrf_token %}<strong>Demo session</strong> · Synthetic records only <button type="submit">Switch account →</button></form>{% endif %}
   <main id="main">{% block content %}{% endblock %}</main>
   <footer class="footer">

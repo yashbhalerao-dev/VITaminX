@@ -1,6 +1,7 @@
 {% extends "web/base.html" %}
 {% load static nv %}
 {% block title %}{% t 'nav.report' %}{% endblock %}
+{% block head %}{% if officers %}<link rel="stylesheet" href="{% static 'web/portal.css' %}">{% endif %}{% endblock %}
 {% block content %}
 <section class="hero">
   <div class="hero__inner">
@@ -73,7 +74,9 @@
   </ol>
 </section>
 
-{% if demo_departments %}
+{% if officers %}
+{% include "web/portal.html" %}
+{% elif demo_departments %}
 <section class="wrap" aria-labelledby="demo-departments-title">
   <div class="panel panel--gold">
     <h2 id="demo-departments-title">{% t 'home.demo.title' %}</h2>
@@ -103,4 +106,4 @@
   </div>
 </section>
 {% endblock %}
-{% block scripts %}{% if ME.can_file %}<script type="module" src="{% static 'web/js/chat.js' %}"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if officers %}<script type="module" src="{% static 'web/js/portal.js' %}"></script>{% endif %}{% if ME.can_file %}<script type="module" src="{% static 'web/js/chat.js' %}"></script>{% endif %}{% endblock %}

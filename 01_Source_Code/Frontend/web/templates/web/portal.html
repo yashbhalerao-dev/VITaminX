@@ -1,41 +1,6 @@
-{% extends "web/base.html" %}
-{% load static %}
-{% block title %}Choose a demo account{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'web/portal.css' %}">{% endblock %}
-{% block content %}
 <div class="dp" lang="en">
-  <div class="dp-top">
-    <a href="/" class="dp-brand"><span lang="mr">निवारण</span> Nivaran</a>
-    <a href="/?standard=1" class="dp-standard">Standard access →</a>
-  </div>
-  <div class="dp-hero">
-    <div class="dp-copy">
-      <div class="dp-kicker"><span></span> DEMO PORTAL &nbsp; / &nbsp; NANDED DISTRICT</div>
-      <h1>Choose a demo account</h1>
-      <p>Open a dashboard with one click. All demo records are shared and fictional.</p>
-      <div class="dp-links"><a href="#officers">Officer login ↓</a><a href="#citizens">Citizen login ↓</a></div>
-    </div>
-    <svg class="dp-art" viewBox="0 0 450 216" fill="none" aria-hidden="true">
-      <circle cx="260" cy="139" r="122" fill="#ffcb54"/>
-      <path d="M4 164h48v-29h34v-22h29v84H4zm316 23v-90h34v20h18V85h18v58h32v-14h28v87H300" fill="#9f65bb"/>
-      <path d="M80 84h58m-44-10h26m218-19h40m-32 8h50" stroke="#fff2cb" stroke-width="4" stroke-linecap="round"/>
-      <g stroke="#3e1656" stroke-width="3" stroke-linejoin="round">
-        <path fill="#fbe4bb" d="M79 208v-82h292v82z"/>
-        <path fill="#dc855d" d="M72 128l12-15h275l20 15z"/>
-        <path d="M96 138v39m22-39v39m22-39v39m22-39v39m126-39v39m22-39v39m22-39v39m22-39v39" stroke-width="9"/>
-        <path fill="#fffbeb" d="M74 181h303v8H74zm93 20V99h115v102z"/>
-        <path d="M184 183v-58m21 58v-58m41 58v-58m21 58v-58" stroke-width="10"/>
-        <path d="M214 201v-45a11 11 0 0 1 22 0v45" fill="#6c367e"/>
-        <path fill="#fff1cc" d="M190 98V75h70v23z"/>
-        <path fill="#ea9264" d="M189 75q0-25 36-37 35 12 35 37z"/>
-        <path d="M225 38V10m0 1h25l-6 7 6 7h-25" fill="#ffb703"/>
-        <path fill="#fff6da" d="M154 119l71-37 70 37z"/>
-        <circle cx="225" cy="104" r="7" fill="#eb9657"/>
-        <path fill="#ffe5b9" d="M162 189h126v8H162zm-8 8h142v8H154zm-11 8h164v8H143z"/>
-        <path d="M2 215q6-45 35-32 1-53 35-42 17 6 14 38 38-7 52 36zm306 0q4-34 39-30-8-27 16-32 7-42 40-21 16 10 8 44 32-9 39 39" fill="#66c7a3"/>
-      </g>
-    </svg>
-  </div>
+  <div class="dp-links"><strong>Demo accounts</strong><a href="#officers">Officer login ↓</a><a href="#citizens">Citizen login ↓</a></div>
+  <p class="dp-note">Choose a profile to sign in instantly. Demo records are fictional and shared.</p>
   <div role="alert" id="dp-error" {% if not error %}hidden{% endif %}>This account could not open. Please try again or <a href="/?standard=1">use standard access</a>.</div>
   <div class="dp-tools">
     <label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -54,5 +19,3 @@
   </div>
   <p id="dp-empty" hidden>No matching account. Try another name or department.</p>
 </div>
-{% endblock %}
-{% block scripts %}<script type="module" src="{% static 'web/js/portal.js' %}"></script>{% endblock %}

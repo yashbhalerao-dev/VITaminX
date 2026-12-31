@@ -14,6 +14,9 @@ pytestmark = pytest.mark.django_db
 def test_portal(settings, client):
     settings.DEMO_PORTAL = True
     html = client.get("/").content.decode()
+    assert 'class="topbar' in html and "Sign in to report" in html
+    assert html.index('class="hero"') < html.index('class="steps"') < html.index('id="officers"') < html.index('id="citizens"')
+    assert 'class="dp-hero"' not in html
     assert html.count('action="/demo/enter/') == len(ROSTER) == 26
     assert all(p.name in html for p in ROSTER.values())
     assert len(CITIZENS) == 5 and len(OFFICERS) == 21
